@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-ink-200 dark:border-ink-700;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white dark:bg-ink-900 text-ink-800 dark:text-ink-100 font-sans transition-colors duration-200;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-ink-900 dark:text-white;
+  }
+
+  a {
+    @apply transition-colors duration-150;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-100 dark:bg-ink-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-300 dark:bg-ink-600 rounded-full;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-accent-500 hover:bg-accent-600 text-white font-medium rounded-lg transition-all duration-150 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-ink-100 dark:bg-ink-800 hover:bg-ink-200 dark:hover:bg-ink-700 text-ink-800 dark:text-ink-100 font-medium rounded-lg transition-all duration-150 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-300 font-medium rounded-lg transition-all duration-150;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg transition-all duration-150 active:scale-95;
+  }
+
+  .card {
+    @apply bg-white dark:bg-ink-800 rounded-xl border border-ink-100 dark:border-ink-700 shadow-sm;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-600 rounded-lg text-ink-800 dark:text-ink-100 placeholder-ink-400 dark:placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:border-transparent transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1.5;
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-ink-100 dark:bg-ink-700 text-ink-600 dark:text-ink-300 hover:bg-accent-100 dark:hover:bg-accent-900/30 hover:text-accent-600 dark:hover:text-accent-400 transition-colors cursor-pointer;
+  }
+
+  .prose-blog {
+    @apply prose prose-ink max-w-none 
+    prose-headings:font-serif prose-headings:text-ink-900 dark:prose-headings:text-white
+    prose-p:text-ink-700 dark:prose-p:text-ink-300 prose-p:leading-relaxed
+    prose-a:text-accent-500 prose-a:no-underline hover:prose-a:underline
+    prose-strong:text-ink-900 dark:prose-strong:text-white
+    prose-code:text-accent-600 dark:prose-code:text-accent-400 prose-code:bg-ink-50 dark:prose-code:bg-ink-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
+    prose-pre:bg-ink-900 dark:prose-pre:bg-ink-950
+    prose-blockquote:border-accent-400 prose-blockquote:text-ink-600 dark:prose-blockquote:text-ink-400;
+  }
+
+  .avatar {
+    @apply rounded-full object-cover bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center text-white font-semibold;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-ink-100 dark:bg-ink-700 rounded;
+  }
+}
+
+/* Blog content styles when rendered from markdown/HTML */
+.blog-content h1 { @apply text-3xl font-serif font-bold text-ink-900 dark:text-white mt-8 mb-4; }
+.blog-content h2 { @apply text-2xl font-serif font-semibold text-ink-900 dark:text-white mt-7 mb-3; }
+.blog-content h3 { @apply text-xl font-serif font-semibold text-ink-800 dark:text-ink-100 mt-6 mb-3; }
+.blog-content p  { @apply text-ink-700 dark:text-ink-300 leading-relaxed mb-4; }
+.blog-content ul, .blog-content ol { @apply pl-6 mb-4 text-ink-700 dark:text-ink-300; }
+.blog-content li { @apply mb-1.5; }
+.blog-content ul li { @apply list-disc; }
+.blog-content ol li { @apply list-decimal; }
+.blog-content blockquote { @apply border-l-4 border-accent-400 pl-4 italic text-ink-600 dark:text-ink-400 my-4; }
+.blog-content code { @apply bg-ink-100 dark:bg-ink-800 text-accent-600 dark:text-accent-400 px-1.5 py-0.5 rounded text-sm font-mono; }
+.blog-content pre { @apply bg-ink-900 dark:bg-black text-ink-100 p-4 rounded-lg overflow-x-auto my-4; }
+.blog-content pre code { @apply bg-transparent text-inherit p-0; }
+.blog-content a { @apply text-accent-500 hover:underline; }
+.blog-content strong { @apply font-semibold text-ink-900 dark:text-white; }
+.blog-content img { @apply rounded-lg w-full my-4; }
+.blog-content hr { @apply border-ink-200 dark:border-ink-700 my-6; }
